@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>固定費 診断【無料】サブスク見直し・固定費削減シミュレーション｜3分で隠れ赤字チェック</title>
+<meta name="description" content="固定費診断を無料で。スマホ代・ネット回線・サブスク・保険・光熱費など8項目を入力するだけで、年間の見直し余地（隠れ赤字）と見直し優先度TOP3が3分でわかる固定費削減シミュレーション。登録不要・入力内容は送信されません。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="固定費 診断【無料】サブスク見直し・固定費削減シミュレーション">
+<meta property="og:description" content="8項目を入れるだけで、年間の見直し余地（隠れ赤字）と見直し優先度TOP3が3分でわかる無料の固定費診断。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://jingoro33-code.github.io/fixed-cost-diag/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#24302b;--sub:#66736d;--line:#e3dfd3;--main:#2f7d62;--main2:#1f5d48;--accent:#e8a33d;--warn:#c9533b;--soft:#e9f3ee;--shadow:0 2px 10px rgba(40,50,45,.07)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,"Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif;line-height:1.6;font-size:16px;overflow-x:hidden}
+img,svg{max-width:100%}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px 48px}
+header.hero{background:linear-gradient(135deg,#2f7d62 0%,#3f9476 60%,#6aab8c 100%);color:#fff;padding:28px 14px 26px;text-align:center}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 12px;font-size:13px;margin-bottom:10px}
+.hero h1{font-size:clamp(21px,5.4vw,32px);margin:0 0 8px;line-height:1.35}
+.hero p{margin:0 auto;max-width:620px;font-size:14px;opacity:.95}
+.steps{display:flex;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap}
+.steps span{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;font-size:12.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px;margin-top:14px}
+.note{font-size:13px;color:var(--sub);margin:14px 0 0}
+.item{padding:14px;margin-top:12px}
+.item-head{display:flex;align-items:center;gap:10px}
+.item-ico{width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:20px}
+.item-title{font-weight:700;font-size:16px;flex:1;min-width:0}
+.item-hint{font-size:12px;color:var(--sub);font-weight:400;display:block}
+.amount{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.amount input[type=number]{width:92px;font-size:17px;font-weight:700;text-align:right;padding:7px 8px;border:1.5px solid var(--line);border-radius:9px;background:#fbfaf6;color:var(--ink)}
+.amount input[type=number]:focus{outline:none;border-color:var(--main);background:#fff}
+.amount .yen{font-size:13px;color:var(--sub)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:8px 0 2px;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(to right,var(--main) var(--p,0%),#e6e2d6 var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--main);margin-top:-9px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:#e6e2d6}
+input[type=range]::-moz-range-progress{height:8px;border-radius:999px;background:var(--main)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--main)}
+.period{display:flex;gap:4px;margin-top:4px}
+.period label{font-size:12.5px;color:var(--sub);display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);cursor:pointer}
+.period input{margin:0}
+.period label:has(input:checked){background:var(--soft);border-color:var(--main);color:var(--main2);font-weight:700}
+.checks{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.checks .lbl{font-size:12.5px;color:var(--sub);margin-bottom:4px}
+.check{display:flex;align-items:flex-start;gap:9px;padding:7px 6px;border-radius:8px;cursor:pointer;font-size:14.5px}
+.check:hover{background:#faf9f4}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--main);flex:0 0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:14px 20px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none}
+.btn-main{background:var(--main);color:#fff;box-shadow:0 3px 0 var(--main2)}
+.btn-main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--main2)}
+.btn-sub{background:#fff;color:var(--main2);border:1.5px solid var(--main)}
+.btn-block{width:100%}
+.actions{margin-top:18px;display:grid;gap:10px}
+#result{display:none;scroll-margin-top:10px}
+#result.show{display:block}
+.res-head{text-align:center;padding:18px 14px;background:linear-gradient(160deg,#fff7e8,#fff);border-color:#f0dcb6}
+.res-head .k{font-size:14px;color:var(--sub)}
+.res-head .big{font-size:clamp(34px,10vw,52px);font-weight:800;color:var(--warn);line-height:1.2;letter-spacing:.01em}
+.res-head .big small{font-size:.45em;margin-left:2px;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kpi{background:#fbfaf6;border:1px solid var(--line);border-radius:10px;padding:9px 6px;text-align:center}
+.kpi .k{font-size:11.5px;color:var(--sub);line-height:1.35}
+.kpi .v{font-size:clamp(14px,4.2vw,19px);font-weight:800;margin-top:2px;white-space:nowrap}
+.kpi .v small{font-size:.7em;font-weight:600}
+h2.sec{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h2.sec::before{content:"";width:5px;height:20px;border-radius:3px;background:var(--main)}
+.top{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.top li{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.top .row{display:flex;align-items:center;gap:10px}
+.rank{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:#9aa59f}
+.rank.r1{background:#d6a12a}.rank.r2{background:#8f9aa3}.rank.r3{background:#b47a4c}
+.top .nm{font-weight:700;flex:1;min-width:0}
+.top .sv{font-weight:800;color:var(--warn);white-space:nowrap;text-align:right}
+.top .sv small{display:block;font-size:11.5px;color:var(--sub);font-weight:500}
+.top p{margin:8px 0 0;font-size:14px}
+.top .step{margin-top:8px;background:var(--soft);border-radius:9px;padding:8px 10px;font-size:14px}
+.top .step b{color:var(--main2)}
+.bars{display:grid;gap:9px}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+.bar-lab{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}
+.bar-lab span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-lab b{white-space:nowrap}
+.bar-track{height:14px;background:#eeebe2;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#4f9d7f,#2f7d62);width:0;transition:width .6s ease}
+.bar-fill.top1{background:linear-gradient(90deg,#f0b95a,#e08a2e)}
+.share textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;font-family:inherit;background:#fbfaf6;color:var(--ink);resize:vertical}
+.paid{margin-top:22px;border:2px solid var(--main);border-radius:16px;background:#fff;overflow:hidden}
+.paid .ph{background:var(--main);color:#fff;padding:12px 16px;font-weight:800;font-size:17px}
+.paid .pb{padding:14px 16px}
+.paid ul{margin:8px 0 12px;padding:0;list-style:none;display:grid;gap:6px}
+.paid li{padding-left:26px;position:relative;font-size:14.5px}
+.paid li::before{content:"✓";position:absolute;left:4px;color:var(--main);font-weight:800}
+.price{font-size:22px;font-weight:800;color:var(--main2)}
+.price small{font-size:13px;color:var(--sub);font-weight:500}
+.placeholder{display:inline-block;margin-top:6px;font-size:12px;color:var(--sub);background:#f3f1ea;border-radius:6px;padding:2px 8px}
+.foot{font-size:12px;color:var(--sub);margin-top:22px;line-height:1.7}
+.info h2{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.info h2::before{content:"";width:5px;height:20px;border-radius:3px;background:var(--main)}
+.info h3{font-size:15.5px;margin:14px 0 4px}
+.info p,.info li{font-size:14.5px}
+.info ol,.info ul{margin:6px 0 0;padding-left:1.4em}
+.info li{margin:3px 0}
+.howto{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:hw}
+.howto li{counter-increment:hw;position:relative;padding:8px 10px 8px 42px;background:#fbfaf6;border:1px solid var(--line);border-radius:10px}
+.howto li::before{content:counter(hw);position:absolute;left:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--main);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.faq details{border:1px solid var(--line);border-radius:10px;padding:0 12px;margin-top:8px;background:#fff}
+.faq summary{cursor:pointer;font-weight:700;padding:10px 0;font-size:15px;list-style:none;position:relative;padding-right:24px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";position:absolute;right:2px;color:var(--main);font-weight:800}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 12px;color:#3d4a45}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#24302b;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:480px){
+  .item-head{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center}
+  .item-title{word-break:keep-all;overflow-wrap:anywhere}
+  .kpis{gap:6px}
+  .kpi{padding:8px 3px}
+}
+@media (min-width:760px){
+  .items{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .wrap{padding-bottom:64px}
+}
+</style>
+<link rel="canonical" href="https://jingoro33-code.github.io/fixed-cost-diag/">
+</head>
+<body>
+<header class="hero">
+  <div class="badge">無料・登録不要・入力内容はどこにも送信されません</div>
+  <h1>固定費・サブスク<br>「隠れ赤字」3分診断</h1>
+  <p>毎月なんとなく払い続けているお金のうち、見直せる余地がどれくらいあるか。8項目をサクッと入れて、見直しの優先順位を確かめましょう。</p>
+  <div class="steps"><span>① 金額を入れる</span><span>② 当てはまる項目にチェック</span><span>③ 診断する</span></div>
+</header>
+
+<main class="wrap">
+  <section class="card info" id="about">
+    <h2>固定費・サブスクの見直しを、まずは3分の診断から</h2>
+    <p>家計の節約というと食費や日用品を思い浮かべがちですが、効果が出やすく続けやすいのは、毎月ほぼ同じ金額が引き落とされる<strong>固定費</strong>です。スマホの通信費、自宅のネット回線、動画や音楽などのサブスク、保険料、電気・ガス代などは、一度見直せばその後も削減効果が続きます。この<strong>無料の固定費診断</strong>は、8つの項目の金額と「見直し余地チェック」から、年間でどれくらい見直せる余地があるか（隠れ赤字）を概算し、どこから手をつけると効果的かを優先度順に示す<strong>固定費削減シミュレーション</strong>です。</p>
+  </section>
+  <p class="note">金額はだいたいの目安で大丈夫です。年払いや年会費は「年額」を選ぶと自動で月額に換算します。心当たりがなければ0円のままでOKです。</p>
+  <form id="form" novalidate>
+    <div class="items" id="items"></div>
+    <div class="actions">
+      <button type="submit" class="btn btn-main btn-block">診断する</button>
+    </div>
+  </form>
+
+  <section id="result" aria-live="polite">
+    <div class="card res-head">
+      <div class="k">あなたの「隠れ赤字（見直し余地・概算）」は</div>
+      <div class="big" id="rYear">0<small>円／年</small></div>
+      <div class="kpis">
+        <div class="kpi"><div class="k">月あたり</div><div class="v" id="rMonth">0<small>円</small></div></div>
+        <div class="kpi"><div class="k">10年続けると</div><div class="v" id="rTen">0<small>円</small></div></div>
+        <div class="kpi"><div class="k">固定費の合計（月）</div><div class="v" id="rTotal">0<small>円</small></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">見直し優先度 TOP3</h2>
+      <ol class="top" id="top3"></ol>
+      <p class="note" id="topNone" style="display:none">今回の入力では、大きな見直し余地は見つかりませんでした。チェック項目をもう一度見直すか、契約内容を年1回確認する習慣を続けるのがおすすめです。</p>
+    </div>
+
+    <div class="card">
+      <h2 class="sec">項目別の見直し余地（月あたり・概算）</h2>
+      <div class="bars" id="bars"></div>
+    </div>
+
+    <div class="card share">
+      <h2 class="sec">結果をXでシェア</h2>
+      <textarea id="shareText" readonly aria-label="シェア用テキスト"></textarea>
+      <div class="actions">
+        <button type="button" class="btn btn-sub btn-block" id="copyBtn">シェア用テキストをコピー</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-sub btn-block" id="againBtn">入力を見直してもう一度診断する</button>
+    </div>
+
+    <div class="paid" id="paid">
+      <div class="ph">もっと踏み込んで見直したい方へ</div>
+      <div class="pb">
+        <p style="margin:0">診断で「どこに余地があるか」が分かったら、次は一つずつ確実に減らしていく番です。有料完全版では、契約ごとに記録しながら見直しを最後まで管理できます。</p>
+        <ul>
+          <li>契約をカテゴリ別に無制限で登録・管理（入力内容はこの端末に自動保存）</li>
+          <li>CSV出力で家計簿アプリや表計算に取り込み</li>
+          <li>家族共有メモと、解約・更新日リマインダー（期限切れ／7日以内／30日以内）</li>
+          <li>Excel／Googleスプレッドシート版「固定費棚卸し＆年間節約トラッカー」</li>
+          <li>失敗しない見直し手順＆解約チェックリスト</li>
+        </ul>
+        <div><span class="price">980円</span> <small>（税込）</small></div>
+        <a class="btn btn-main" id="paidLink" href="https://note.com/jingoro55/n/nf27dd2a9d624" target="_blank" rel="noopener" style="margin-top:10px">有料完全版の内容を見る</a><br>
+              </div>
+    </div>
+  </section>
+
+  <section class="card info" id="howto">
+    <h2>固定費診断の使い方</h2>
+    <ol class="howto">
+      <li><b>金額を入れる</b>：8項目それぞれ、毎月の金額をスライダーか数値入力で入れます。年払いや年会費は「年額」を選ぶと月額に自動換算します。</li>
+      <li><b>見直し余地チェック</b>：「大手キャリアをそのまま使っている」「ほとんど使っていないサブスクがある」など、当てはまるものにチェックを付けます。</li>
+      <li><b>「診断する」を押す</b>：月額・年間の見直し余地（概算）、10年続けた場合の金額、見直し優先度TOP3、項目別の見直し余地グラフが表示されます。</li>
+      <li><b>TOP3の「今日できる最初の一歩」から始める</b>：効果の大きい項目から、今日できる小さな行動を1つずつ進めましょう。</li>
+    </ol>
+    <h3>診断できる8項目</h3>
+    <ul>
+      <li>スマホ通信費／自宅ネット回線</li>
+      <li>動画・音楽・アプリ等のサブスク</li>
+      <li>保険料</li>
+      <li>電気・ガス</li>
+      <li>ジム・習い事・定期便</li>
+      <li>クレジットカード年会費・銀行手数料</li>
+      <li>日用品・まとめ買い等</li>
+    </ul>
+  </section>
+
+  <section class="card info faq" id="faq">
+    <h2>よくある質問</h2>
+    <details><summary>固定費とは何ですか？</summary><p>毎月または毎年、ほぼ同じ金額を払い続けている費用のことです。スマホやネットの通信費、サブスクの月額料金、保険料、電気・ガスの基本的な支出、ジムの会費、クレジットカードの年会費などが代表例です。</p></details>
+    <details><summary>診断は無料ですか？登録は必要ですか？</summary><p>はい、無料でご利用いただけます。登録やログインも必要ありません。</p></details>
+    <details><summary>入力した金額や結果は保存・送信されますか？</summary><p>いいえ。入力内容はこのページの中で計算に使われるだけで、保存も外部への送信もされません。ページを閉じると入力内容は消えます。記録を残して管理したい場合は、端末内に自動保存できる有料完全版をご用意しています。</p></details>
+    <details><summary>「隠れ赤字（見直し余地）」はどうやって計算していますか？</summary><p>各項目の月額に、チェックを付けた見直しポイントごとの目安の割合を掛けて合計しています。あくまで一般的な目安にもとづく概算で、実際の削減額は契約内容や利用状況によって変わります。</p></details>
+    <details><summary>サブスクの見直しは何から始めればいいですか？</summary><p>まずは契約中のサブスクをすべて書き出すことから始めましょう。スマホのサブスクリプション一覧やクレジットカードの明細を確認し、この1か月でほとんど使っていないもの、似たサービスと重なっているものに印を付けると、解約候補が見つかりやすくなります。</p></details>
+    <details><summary>どのくらいの時間がかかりますか？</summary><p>手元に明細がなくても、だいたいの金額で入力できるので、3分ほどで診断できます。</p></details>
+    <details><summary>スマートフォンでも使えますか？</summary><p>はい。iPhoneなどのスマートフォンでも、パソコンでも見やすいように作っています。インターネットに接続していない状態でも、ファイルを開けば動作します。</p></details>
+  </section>
+
+  <p class="foot">
+    ・この診断は、一般的な見直しの目安をもとにした概算です。実際の削減額は契約内容・地域・利用状況によって異なります。<br>
+    ・保険や住宅ローンなどは、保障内容や条件をよく確認してから判断してください。このページは特定の商品やサービスへの勧誘を目的としたものではありません。<br>
+    ・入力した金額やチェック内容は、このページ内での計算にのみ使われ、保存・送信されません。
+  </p>
+</main>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "固定費とは何ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "毎月または毎年、ほぼ同じ金額を払い続けている費用のことです。スマホやネットの通信費、サブスクの月額料金、保険料、電気・ガスの基本的な支出、ジムの会費、クレジットカードの年会費などが代表例です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "診断は無料ですか？登録は必要ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "はい、無料でご利用いただけます。登録やログインも必要ありません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "入力した金額や結果は保存・送信されますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "いいえ。入力内容はこのページの中で計算に使われるだけで、保存も外部への送信もされません。ページを閉じると入力内容は消えます。記録を残して管理したい場合は、端末内に自動保存できる有料完全版をご用意しています。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "「隠れ赤字（見直し余地）」はどうやって計算していますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "各項目の月額に、チェックを付けた見直しポイントごとの目安の割合を掛けて合計しています。あくまで一般的な目安にもとづく概算で、実際の削減額は契約内容や利用状況によって変わります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "サブスクの見直しは何から始めればいいですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "まずは契約中のサブスクをすべて書き出すことから始めましょう。スマホのサブスクリプション一覧やクレジットカードの明細を確認し、この1か月でほとんど使っていないもの、似たサービスと重なっているものに印を付けると、解約候補が見つかりやすくなります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "どのくらいの時間がかかりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "手元に明細がなくても、だいたいの金額で入力できるので、3分ほどで診断できます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "スマートフォンでも使えますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "はい。iPhoneなどのスマートフォンでも、パソコンでも見やすいように作っています。インターネットに接続していない状態でも、ファイルを開けば動作します。"
+   }
+  }
+ ]
+}
+</script>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var CATS = [
+ {id:"mobile", ico:"📱", name:"スマホ通信費", hint:"1台分または家族分の合計", def:7000, max:20000, step:100,
+  checks:[{t:"大手キャリアをそのまま使っている",w:0.30},{t:"データ容量が毎月余っている",w:0.12},{t:"使っていないオプションが付いている",w:0.08}],
+  reason:"スマホ代は一度見直すと毎月ずっと効果が続きます。プラン変更や格安プランへの乗り換えで下がりやすい項目です。",
+  step:"今月のデータ使用量を確認し、余っている容量と付いているオプションをメモする。"},
+ {id:"net", ico:"🌐", name:"自宅ネット回線", hint:"光回線・ホームルーター・プロバイダ料", def:5000, max:15000, step:100,
+  checks:[{t:"契約してから3年以上、内容を変えていない",w:0.15},{t:"使っていないオプションやレンタル機器がある",w:0.12},{t:"スマホと別の会社の回線を使っている",w:0.08}],
+  reason:"回線は契約年数が長いほど、今の料金相場との差が開きやすくなります。",
+  step:"請求明細で基本料金とオプション料金を分けて書き出す。"},
+ {id:"subs", ico:"🎬", name:"動画・音楽・アプリ等のサブスク", hint:"動画・音楽・電子書籍・クラウド・アプリ課金の合計", def:3000, max:15000, step:100,
+  checks:[{t:"この1か月、ほとんど使っていないものがある",w:0.35},{t:"似たサービスを2つ以上契約している",w:0.20},{t:"無料体験のまま有料に切り替わったものがある",w:0.15}],
+  reason:"サブスクは少額でも数が増えると大きくなり、使っていないものほど気づきにくい「隠れ赤字」です。",
+  step:"スマホの「サブスクリプション」一覧とカード明細を開き、契約中のサービスを全部書き出す。"},
+ {id:"ins", ico:"🛡️", name:"保険料", hint:"生命保険・医療保険・がん保険などの合計（月払い換算）", def:15000, max:60000, step:500,
+  checks:[{t:"加入してから5年以上、内容を見直していない",w:0.15},{t:"保障内容が家族や勤務先の制度と重なっている",w:0.15},{t:"何の保障にいくら払っているか説明できない",w:0.08}],
+  reason:"保険料は金額が大きく、ライフステージの変化に合わせて見直すと差が出やすい項目です。保障を減らす場合は必要な備えが残るか必ず確認しましょう。",
+  step:"保険証券を手元に出し、保障の種類・保険金額・保険料を1枚にまとめる。"},
+ {id:"util", ico:"💡", name:"電気・ガス", hint:"毎月の電気代＋ガス代（季節で変わる場合は平均）", def:14000, max:40000, step:500,
+  checks:[{t:"電力・ガスの会社やプランを一度も比べていない",w:0.10},{t:"電気とガスを別々の会社と契約している",w:0.05},{t:"古い料金プランのまま契約している",w:0.05}],
+  reason:"光熱費は毎月必ずかかるため、プランの切り替えだけで手間なく下がることがあります。",
+  step:"直近1年分の使用量と料金が分かる検針票かアプリの画面を用意する。"},
+ {id:"gym", ico:"🏋️", name:"ジム・習い事・定期便", hint:"ジム、習い事、食品・日用品の定期購入など", def:4000, max:30000, step:100,
+  checks:[{t:"この1か月、ほとんど行っていない・使っていない",w:0.40},{t:"休会や回数変更ができるか確認していない",w:0.15},{t:"定期便の中身が余っている",w:0.15}],
+  reason:"使っていないのに払い続けている契約は、やめるだけで効果がそのまま出ます。",
+  step:"最後に利用した日を思い出し、休会・解約の条件を確認する。"},
+ {id:"card", ico:"💳", name:"クレカ年会費・銀行手数料", hint:"年会費は「年額」を選んで入力", def:0, max:30000, step:100,
+  checks:[{t:"年会費のかかるカードを持っている",w:0.50},{t:"ATMや振込の手数料を月に何度か払っている",w:0.30},{t:"ポイントや特典をほとんど使っていない",w:0.10}],
+  reason:"年会費と手数料は、カードや口座をまとめるだけでゼロにできることがあります。",
+  step:"持っているカードの年会費と、先月払った手数料の合計を確認する。"},
+ {id:"daily", ico:"🛒", name:"日用品・まとめ買い等", hint:"洗剤・ティッシュ・飲料など毎月の日用品", def:8000, max:40000, step:500,
+  checks:[{t:"セールやまとめ買いを意識せず買っている",w:0.06},{t:"同じ日用品をコンビニで買うことが多い",w:0.06},{t:"ポイント還元やふるさと納税を活用していない",w:0.04}],
+  reason:"日用品は1回あたりの差は小さくても、毎月の積み重ねで効いてきます。買い方を少し変えるだけで続けやすい項目です。",
+  step:"よく買う日用品を3つ決め、いつも買う場所と値段をメモする。"}
+];
+
+var fmt = function(n){ return Math.round(n).toLocaleString("ja-JP"); };
+var itemsEl = document.getElementById("items");
+
+CATS.forEach(function(c, i){
+  var d = document.createElement("div");
+  d.className = "card item";
+  d.innerHTML =
+    '<div class="item-head">' +
+      '<div class="item-ico" aria-hidden="true">' + c.ico + '</div>' +
+      '<div class="item-title"><label for="n_' + c.id + '">' + (i+1) + '. ' + c.name + '</label><span class="item-hint">' + c.hint + '</span></div>' +
+      '<div class="amount"><input type="number" id="n_' + c.id + '" inputmode="numeric" min="0" max="999999" step="100" value="' + c.def + '"><span class="yen">円</span></div>' +
+    '</div>' +
+    '<input type="range" id="r_' + c.id + '" min="0" max="' + c.max + '" step="' + c.step + '" value="' + Math.min(c.def, c.max) + '" aria-label="' + c.name + 'の金額スライダー">' +
+    '<div class="period" role="radiogroup" aria-label="入力する金額の周期">' +
+      '<label><input type="radio" name="p_' + c.id + '" value="m" checked>月額</label>' +
+      '<label><input type="radio" name="p_' + c.id + '" value="y">年額</label>' +
+    '</div>' +
+    '<div class="checks"><div class="lbl">見直し余地チェック（当てはまるものにチェック）</div>' +
+      c.checks.map(function(k, j){ return '<label class="check"><input type="checkbox" id="c_' + c.id + '_' + j + '"><span>' + k.t + '</span></label>'; }).join("") +
+    '</div>';
+  itemsEl.appendChild(d);
+
+  var num = d.querySelector("#n_" + c.id), rng = d.querySelector("#r_" + c.id);
+  function paint(){ var v = Math.min(parseFloat(rng.value)||0, c.max); rng.style.setProperty("--p", (v / c.max * 100) + "%"); }
+  rng.addEventListener("input", function(){ num.value = rng.value; paint(); });
+  num.addEventListener("input", function(){ var v = parseFloat(num.value); if (isNaN(v) || v < 0) v = 0; rng.value = Math.min(v, c.max); paint(); });
+  num.addEventListener("blur", function(){ var v = parseFloat(num.value); num.value = (isNaN(v) || v < 0) ? 0 : Math.round(v); });
+  paint();
+});
+
+function monthlyOf(c){
+  var v = parseFloat(document.getElementById("n_" + c.id).value);
+  if (isNaN(v) || v < 0) v = 0;
+  var yearly = document.querySelector('input[name="p_' + c.id + '"]:checked').value === "y";
+  return yearly ? v / 12 : v;
+}
+
+function diagnose(){
+  var rows = CATS.map(function(c){
+    var m = monthlyOf(c), rate = 0, hit = [];
+    c.checks.forEach(function(k, j){
+      if (document.getElementById("c_" + c.id + "_" + j).checked){ rate += k.w; hit.push(k.t); }
+    });
+    rate = Math.min(rate, 0.7);
+    var save = Math.round(m * rate / 10) * 10;
+    if (m <= 0) save = 0;
+    return {c:c, m:m, rate:rate, save:save, hit:hit};
+  });
+  var totalM = rows.reduce(function(s, r){ return s + r.m; }, 0);
+  var saveM = rows.reduce(function(s, r){ return s + r.save; }, 0);
+  var saveY = saveM * 12;
+
+  document.getElementById("rYear").innerHTML = fmt(saveY) + "<small>円／年</small>";
+  document.getElementById("rMonth").innerHTML = fmt(saveM) + "<small>円</small>";
+  document.getElementById("rTen").innerHTML = fmt(saveY * 10) + "<small>円</small>";
+  document.getElementById("rTotal").innerHTML = fmt(totalM) + "<small>円</small>";
+
+  var sorted = rows.filter(function(r){ return r.save > 0; }).sort(function(a, b){ return b.save - a.save; });
+  var top = sorted.slice(0, 3);
+  var ol = document.getElementById("top3");
+  ol.innerHTML = top.map(function(r, i){
+    return '<li><div class="row"><div class="rank r' + (i+1) + '">' + (i+1) + '</div>' +
+      '<div class="nm">' + r.c.ico + ' ' + r.c.name + '</div>' +
+      '<div class="sv">−' + fmt(r.save) + '円／月<small>年 −' + fmt(r.save * 12) + '円</small></div></div>' +
+      '<p>' + r.c.reason + '</p>' +
+      (r.hit.length ? '<p style="color:var(--sub);font-size:13px">チェック：' + r.hit.join("／") + '</p>' : '') +
+      '<div class="step"><b>今日できる最初の一歩：</b>' + r.c.step + '</div></li>';
+  }).join("");
+  document.getElementById("topNone").style.display = top.length ? "none" : "block";
+
+  var maxSave = Math.max.apply(null, rows.map(function(r){ return r.save; }).concat([1]));
+  var topIds = top.map(function(r){ return r.c.id; });
+  document.getElementById("bars").innerHTML = rows.slice().sort(function(a, b){ return b.save - a.save; }).map(function(r){
+    var w = r.save > 0 ? Math.max(3, r.save / maxSave * 100) : 0;
+    return '<div class="bar-row"><div class="bar-lab"><span>' + r.c.ico + ' ' + r.c.name + '</span><b>' + fmt(r.save) + '円</b></div>' +
+      '<div class="bar-track"><div class="bar-fill' + (topIds[0] === r.c.id && r.save > 0 ? ' top1' : '') + '" data-w="' + w + '"></div></div></div>';
+  }).join("");
+
+  var lines = ["固定費・サブスクの「隠れ赤字」を3分診断しました。",
+    "年間の見直し余地（概算）：" + fmt(saveY) + "円",
+    "10年続けると：" + fmt(saveY * 10) + "円"];
+  if (top.length){ lines.push("優先して見直すのは…"); top.forEach(function(r, i){ lines.push((i+1) + "位 " + r.c.name + "（月 −" + fmt(r.save) + "円）"); }); }
+  lines.push("無料の固定費診断はこちら：https://jingoro33-code.github.io/fixed-cost-diag/");
+  lines.push("#固定費見直し #節約");
+  document.getElementById("shareText").value = lines.join("\n");
+
+  var res = document.getElementById("result");
+  res.classList.add("show");
+  requestAnimationFrame(function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".bar-fill"), function(b){ b.style.width = b.getAttribute("data-w") + "%"; });
+  });
+  res.scrollIntoView({behavior:"smooth", block:"start"});
+  return {rows:rows, saveM:saveM, saveY:saveY, top:top};
+}
+
+document.getElementById("form").addEventListener("submit", function(e){ e.preventDefault(); diagnose(); });
+
+var toastT;
+function toast(msg){ var t = document.getElementById("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("on"); }, 2200); }
+
+function copyText(text){
+  if (navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text).catch(function(){ return fallbackCopy(text); });
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text){
+  var ta = document.getElementById("shareText");
+  ta.removeAttribute("readonly"); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+  var ok = false; try { ok = document.execCommand("copy"); } catch(e){}
+  ta.setAttribute("readonly", "readonly");
+  return ok;
+}
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var text = document.getElementById("shareText").value;
+  Promise.resolve(copyText(text)).then(function(r){ toast(r === false ? "コピーできませんでした。テキストを長押ししてコピーしてください" : "コピーしました。Xの投稿画面に貼り付けてください"); });
+});
+document.getElementById("againBtn").addEventListener("click", function(){
+  document.getElementById("form").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+window.__diag = {diagnose: diagnose, cats: CATS};
+})();
+</script>
+</body>
+</html>

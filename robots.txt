@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jingoro33-code.github.io/fixed-cost-diag/sitemap.xml
